@@ -1,0 +1,9 @@
+# Fixtures are compared byte for byte: never convert their line endings.
+* -text
+# Except the two shared parity fixtures, which every SDK copy commits as LF (checked byte for byte
+# across the seven copies by CI); the root .gitattributes says the same for the other six.
+parity-vectors.json text eol=lf
+safe-filename-vectors.json text eol=lf
+# The PQ1 vector copy's own attribute file is compared byte for byte with the source (CI), so it
+# is LF too; `* -text` above would otherwise commit it with the line endings of the committer's checkout.
+pq1/.gitattributes text eol=lf

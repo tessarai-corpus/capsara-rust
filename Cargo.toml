@@ -1,0 +1,87 @@
+[package]
+name = "capsara-sdk"
+version = "3.0.0"
+edition = "2024"
+rust-version = "1.87"
+description = "Capsara zero-knowledge file-sharing SDK: client-side encryption, signing and transport"
+license-file = "LICENSE"
+readme = "README.md"
+repository = "https://github.com/tessarai-corpus/capsara-rust"
+keywords = ["capsara", "encryption", "zero-knowledge", "file-sharing"]
+categories = ["cryptography", "api-bindings"]
+include = ["src/**", "build.rs", "LICENSE", "README.md", "Cargo.toml"]
+build = "build.rs"
+
+# The SDK crate is the workspace root, so the paths the pipeline and the golden harness use
+# (rust/Cargo.toml, rust/Cargo.lock, rust/src) stay where they are. Both crates are default
+# members: a plain `cargo fmt`, `cargo clippy` or `cargo test` in this directory covers both.
+[workspace]
+members = [".", "crates/capsara-crypto"]
+default-members = [".", "crates/capsara-crypto"]
+
+[features]
+# Token get/set hooks for the golden test harness (golden-tests/harness-rust). Off by default,
+# hidden from the documentation, and not for applications.
+harness-hooks = []
+
+[dependencies]
+# The CAPSARA-PQ1 primitives: AES-GCM, ML-KEM, ML-DSA, P-384, SHA-2 and the strict encodings.
+capsara-crypto = { version = "0.1.0", path = "crates/capsara-crypto" }
+# Only to read the payload of a JWT, padded or not, as the other SDKs do. Nothing
+# cryptographic is decoded with it: capsara-crypto decodes strictly.
+base64 = "0.22"
+flate2 = { version = "1.1", default-features = false, features = ["rust_backend"] }
+futures-core = "0.3"
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "http2", "json", "query", "stream"] }
+# Only to recognise a TLS failure in a transport error chain; reqwest already pulls it in.
+rustls = { version = "0.23", default-features = false }
+serde = { version = "1.0", features = ["derive"] }
+# float_roundtrip: number tokens are read as correctly rounded binary64.
+serde_json = { version = "1.0", features = ["preserve_order", "float_roundtrip"] }
+tokio = { version = "1.54", features = ["rt", "sync", "time", "fs", "io-util", "macros"] }
+zeroize = { version = "1.8", features = ["derive", "alloc"] }
+
+[dev-dependencies]
+tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "net", "test-util"] }
+wiremock = "0.6"
+
+[lints]
+workspace = true
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+unreachable_pub = "deny"
+
+[workspace.lints.rustdoc]
+broken_intra_doc_links = "deny"
+private_intra_doc_links = "deny"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+unreachable = "deny"
+todo = "deny"
+unimplemented = "deny"
+indexing_slicing = "deny"
+cast_possible_truncation = "deny"
+cast_sign_loss = "deny"
+arithmetic_side_effects = "deny"
+missing_fields_in_debug = "deny"
+str_to_string = "deny"
+needless_pass_by_value = "warn"
+redundant_clone = "warn"
+clone_on_ref_ptr = "warn"
+# Allowed with reasons:
+# public names TS users already know (CapsaBuilder, CapsaId, ...)
+module_name_repetitions = "allow"
+# builders are annotated #[must_use] by hand
+must_use_candidate = "allow"
+# wire models mirror the server's boolean flags
+struct_excessive_bools = "allow"
+# the crate denies unreachable_pub and marks every internal item pub(crate); this nursery
+# lint asks for the opposite on every one of them
+redundant_pub_crate = "allow"

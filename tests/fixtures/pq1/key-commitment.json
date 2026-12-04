@@ -1,0 +1,58 @@
+{
+  "schema": "capsara-pq1-vectors/1",
+  "kind": "key-commitment",
+  "suite": "CAPSARA-PQ1",
+  "spec": "spec/pq1/SPEC.md@d2406bff9369377cfac0636f90c7b46d08161bd9",
+  "generator": {
+    "name": "pq1-vector-generator",
+    "version": "1.0.0",
+    "runtime": "v24.23.0"
+  },
+  "uploadExpiresAt": "2027-01-31T00:00:00.000Z",
+  "vectors": [
+    {
+      "id": "key-commitment-001",
+      "description": "The worked example of SPEC.md appendix A.5.",
+      "masterKeyHex": "4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d",
+      "capsaId": "capsa_AAAAAAAAAAAAAAAAAAAAAA",
+      "commitSaltHex": "434150534152412d5051312d434f4d4d4954",
+      "commitInfoHex": "000b434150534152412d505131001c63617073615f41414141414141414141414141414141414141414141",
+      "commitKeyHex": "b41c3743d1141559aef0ffbb8e0e5feb54644255e0011de78a54f29a75ee8989",
+      "commitDataHex": "434150534152412d5051312d4b45592d434f4d4d4954001c63617073615f41414141414141414141414141414141414141414141",
+      "keyCommitment": "9584d49e51b66d5218fd824da7b8c2ed863c2109f6147f38af4c01effe48f7e1"
+    },
+    {
+      "id": "key-commitment-002",
+      "description": "A derived master key and capsa ID.",
+      "masterKeyHex": "626e8630c8ae948d73b8cb0b673d7cc1ae9e37a5df2812d45516280923ff76d5",
+      "capsaId": "capsa_wAAQAgYfDmWCJiGIcD2tzQ",
+      "commitSaltHex": "434150534152412d5051312d434f4d4d4954",
+      "commitInfoHex": "000b434150534152412d505131001c63617073615f7741415141675966446d57434a694749634432747a51",
+      "commitKeyHex": "f963510555fb84c1037e15238d0b145c4632d3771e0c3151f7f3ce27c2784f5a",
+      "commitDataHex": "434150534152412d5051312d4b45592d434f4d4d4954001c63617073615f7741415141675966446d57434a694749634432747a51",
+      "keyCommitment": "2a3f7e802ca84796d2e9ced06e50f8288e3cafd776080a984d0bb96ed77ee279"
+    },
+    {
+      "id": "key-commitment-003",
+      "description": "The same master key with another capsa ID. A different commitment key and commitment: the capsa ID is in the HKDF info and in the HMAC data.",
+      "masterKeyHex": "626e8630c8ae948d73b8cb0b673d7cc1ae9e37a5df2812d45516280923ff76d5",
+      "capsaId": "capsa_IaWgMDTVRUmT0kgaDrs1Og",
+      "commitSaltHex": "434150534152412d5051312d434f4d4d4954",
+      "commitInfoHex": "000b434150534152412d505131001c63617073615f496157674d44545652556d54306b6761447273314f67",
+      "commitKeyHex": "4bdc8b6c849599f14604d903e50914227a989fa90f65bdc64679f03ee0553e00",
+      "commitDataHex": "434150534152412d5051312d4b45592d434f4d4d4954001c63617073615f496157674d44545652556d54306b6761447273314f67",
+      "keyCommitment": "6e8f91404ad8916f3c8dc59acf27c89f71ad9f69e7c3dd170b4640825db86c7d"
+    },
+    {
+      "id": "key-commitment-004",
+      "description": "Another master key with the capsa ID of key-commitment-002. A different commitment.",
+      "masterKeyHex": "6ccd9750690a527d1174f3cf84bb7d353d99edca4011532adeef05e749570202",
+      "capsaId": "capsa_wAAQAgYfDmWCJiGIcD2tzQ",
+      "commitSaltHex": "434150534152412d5051312d434f4d4d4954",
+      "commitInfoHex": "000b434150534152412d505131001c63617073615f7741415141675966446d57434a694749634432747a51",
+      "commitKeyHex": "30c115d03071bcf354626a29d9cfdbee49e50c92644e95f308089d64fb40d013",
+      "commitDataHex": "434150534152412d5051312d4b45592d434f4d4d4954001c63617073615f7741415141675966446d57434a694749634432747a51",
+      "keyCommitment": "2a23e71af62b9146e0a4a536c008c5232f436b84708423f025b26b485813ec9d"
+    }
+  ]
+}
