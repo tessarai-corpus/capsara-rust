@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "defaults": {
+    "retry": { "maxRetries": 3, "baseDelayMs": 1000, "maxDelayMs": 30000, "maxServerHintMs": 30000 },
+    "timeout": { "connectMs": 30000, "apiMs": 720000, "downloadMs": 60000, "uploadMs": 900000 },
+    "capsaCache": { "ttlMs": 300000, "maxSize": 100 },
+    "limitsCache": { "ttlMs": 604800000, "fallbackTtlMs": 60000 },
+    "downloadUrlExpiresMinutes": 60
+  },
+  "userAgent": {
+    "pattern": "^Capsara-SDK-(typescript|java|dotnet|python|ruby|swift|rust)/[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.]+)? \\([^;()]+; (Windows|Linux|macOS|unknown)\\)( .+)?$",
+    "customSuffix": "MyApp/1.0",
+    "acceptedSuffixes": ["MyApp/1.0", "My App (beta) v2; x=1", "~!@#$%^&*_+-=[]{}|:,.<>?/'`"],
+    "rejectedSuffixes": ["bad\r\nX-Injected: 1", "bad\nX", "bad\rX", "App\u0001", "App\u007f", "App\tv2", "App café", "App\u0080", "App 😀"],
+    "rejectedMessage": "The user agent must contain only printable ASCII characters (0x20-0x7E); control characters and non-ASCII characters cannot be sent in a header."
+  },
+  "gzip": {
+    "threshold": 150,
+    "cases": [
+      { "name": "below threshold", "kind": "repeat", "byte": 65, "length": 149, "compressed": false },
+      { "name": "at threshold repetitive", "kind": "repeat", "byte": 65, "length": 150, "compressed": true },
+      { "name": "random 1 KiB", "kind": "base64", "data": "holb5V5uuhcB8j8UNMjUReNO3gtbkyv7S6pxcd8yYtrbV6H/PjHj/85rqpZRZSMdM/BSSE6LS37KsU5qUvhE0KY8KGFUbyImeaJB/bjPqy2dprYYlA2DAOfK3AHrdZwXAL+AHRUyZU7/OU7E86Oc7BK8D4Kf4ugMq+Cb3mMY2SVdpQTIZlK0m4zAydjw5gSdOsgqjMNoLJhglBj+zgOrhpMKbd5ThE0EU/QKT9vOQmwWEhHocLNXJAHMZDLBm5Hmjt3ACJQqeWxB5NGgdUzLZ+3qgY0Bz6k8QRNp9x1LjzRiqNXJHAInq4Du1ktgpW5mld82ZiXIFRAK+z0ZbcDswdtj7XY+KZijFpRjOpUB9i1wxSXL7bL41P68jD1XJJ6r6g2wHAYVSblNOj1Mbqxhav0gRW5Q5J7l3cTVX9cuZcfzHeW21dKlpZMNYQanfcuzZ50JNxFoFp/UTnG/o6gDdrEMfB7abcp2OQ639EtiXmwgjCdgJtRaRbtUNvrmRLXUja3dG7X1fwXlO7Ymb2YqhGJuL5j7NgtvM3C5igdNElv4MTYGUSfe1zLoUHlbYhyS7dGAVwJcATx7AVT5NHMi1xG47oiKadWRtOdqkEX/3N9P4PGhDrRR+G7Expc7ebJ1Rn0yTxTW82PGUBGRmyPQ2FOR85JWtE6dJ4b0waZTaWTi/uc69kyCiDA1RJYPaB9Ox31/hmMYqtWhNyN5xkjqomzskLGD01s8rb62FKbEfJm5XgAcAFUfZgT0JTYxfPF67RfAiG7/WNGTQ6RHvEyfUtOiGHJyqiim1qwsUbnO/vLvLuJt13pfiOrh2OIgwAfnSN/syNDOlW1c9UiFbiyCnD147JYNrA4mHHyEryPJ/4VfPairGee2xcs71F6+AXANlBkKfdLxdLcZNJ3OIvVzTtTsO8pxVFjISc50ueo1g1jxMBEoQgS+A428VxNyAisxqgfP8FrMfNkQVm2gwNBBZgp4/Ud4Fs7FQYNe6pt/por+vt/Es5QQJrkvb8qRKtt20LnUdy5rE6rO8Hd8WAgPuCMuhvvS3jAHxPaCFx4aHsXFHDjlUxaZC8yjUjYCx1pjByejsSqMWciex0Hy5bRd08mO6czoU44BN69S0RQ9x76vEix9D5pRdPsKy3+Qg1qpBHAGwmdkNw+Gb6vEvNOgfIWn1voGtvpwh3I/8Lsd0QEdLST6BNwonAGB9Jai4wvuHeg04ZDp03GuUowwUrSaw+LX82Qwd9EdMkhJuLe54pbbxHfy/YzLLV8b9xQ5yj7AH9CnRFuwecEXhVUewkC+hMcC+8MwxMJ4uhDOu29Q+eyZTn7doI+J+LlRzjBrbH1VR3bu6eCNlwhwYMpl/Tt4ZQ==", "compressed": false },
+      { "name": "repetitive 1 KiB", "kind": "repeat", "byte": 65, "length": 1024, "compressed": true }
+    ]
+  },
+  "jwt": {
+    "expectedIssuer": "capsara.api",
+    "expectedAudience": "capsara.api:app",
+    "cases": [
+      { "name": "match", "iss": "capsara.api", "aud": "capsara.api:app", "messages": [] },
+      { "name": "issuer mismatch", "iss": "other", "aud": "capsara.api:app", "messages": ["JWT issuer mismatch: expected 'capsara.api', got 'other'"] },
+      { "name": "audience array containing expected", "iss": "capsara.api", "aud": ["x", "capsara.api:app"], "messages": [] },
+      { "name": "audience mismatch", "iss": "capsara.api", "aud": "other", "messages": ["JWT audience mismatch: expected 'capsara.api:app', got 'other'"] },
+      { "name": "claims absent", "messages": [] },
+      { "name": "empty-string issuer", "iss": "", "aud": "capsara.api:app", "messages": [] },
+      { "name": "empty-string audience", "iss": "capsara.api", "aud": "", "messages": [] },
+      { "name": "audience array mismatch", "iss": "capsara.api", "aud": ["x", "y"], "messages": ["JWT audience mismatch: expected 'capsara.api:app', got 'x, y'"] },
+      { "name": "empty audience array", "iss": "capsara.api", "aud": [], "messages": [] },
+      { "name": "audience array mixing a number and a matching string", "iss": "capsara.api", "aud": [5, "capsara.api:app"], "messages": [] },
+      { "name": "audience array mixing a number and a mismatching string", "iss": "capsara.api", "aud": [5, "x"], "messages": ["JWT audience mismatch: expected 'capsara.api:app', got 'x'"] },
+      { "name": "audience array of empty strings", "iss": "capsara.api", "aud": ["", ""], "messages": [] },
+      { "name": "non-string issuer", "iss": 5, "aud": "capsara.api:app", "messages": [] },
+      { "name": "object audience", "iss": "capsara.api", "aud": { "x": 1 }, "messages": [] },
+      { "name": "control characters in issuer", "iss": "\u0001bad\nissuer\u007f", "aud": "capsara.api:app", "messages": ["JWT issuer mismatch: expected 'capsara.api', got '?bad?issuer?'"] },
+      { "name": "control character in audience member", "iss": "capsara.api", "aud": ["x\ty"], "messages": ["JWT audience mismatch: expected 'capsara.api:app', got 'x?y'"] },
+      { "name": "200-char issuer is not truncated", "iss": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "aud": "capsara.api:app", "messages": ["JWT issuer mismatch: expected 'capsara.api', got 'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc'"] },
+      { "name": "250-char issuer", "iss": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "aud": "capsara.api:app", "messages": ["JWT issuer mismatch: expected 'capsara.api', got 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...'"] },
+      { "name": "250-char audience member", "iss": "capsara.api", "aud": ["x", "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"], "messages": ["JWT audience mismatch: expected 'capsara.api:app', got 'x, bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb...'"] },
+      { "name": "missing exp", "iss": "other", "aud": "capsara.api:app", "exp": { "omit": true }, "expectedExpiresAtMs": null, "messages": ["JWT issuer mismatch: expected 'capsara.api', got 'other'"] },
+      { "name": "exp is a string", "iss": "other", "aud": "capsara.api:app", "exp": { "value": "abc" }, "expectedExpiresAtMs": null, "messages": ["JWT issuer mismatch: expected 'capsara.api', got 'other'"] },
+      { "name": "exp is null", "iss": "other", "aud": "capsara.api:app", "exp": { "value": null }, "expectedExpiresAtMs": null, "messages": ["JWT issuer mismatch: expected 'capsara.api', got 'other'"] },
+      { "name": "exp is zero", "iss": "other", "aud": "capsara.api:app", "exp": { "value": 0 }, "expectedExpiresAtMs": null, "messages": ["JWT issuer mismatch: expected 'capsara.api', got 'other'"] },
+      { "name": "fractional exp", "iss": "other", "aud": "capsara.api:app", "exp": { "value": 4102444800.5 }, "expectedExpiresAtMs": 4102444800500, "messages": ["JWT issuer mismatch: expected 'capsara.api', got 'other'"] },
+      { "name": "payload is a number", "payload": 5, "messages": [] },
+      { "name": "payload is a string", "payload": "text", "messages": [] },
+      { "name": "exp too large for a finite number", "iss": "other", "aud": "capsara.api:app", "expRaw": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "expectedExpiresAtMs": null, "messages": ["JWT issuer mismatch: expected 'capsara.api', got 'other'"] },
+      { "name": "integer exp", "iss": "other", "aud": "capsara.api:app", "exp": { "value": 4102444800 }, "expectedExpiresAtMs": 4102444800000, "messages": ["JWT issuer mismatch: expected 'capsara.api', got 'other'"] },
+      { "name": "exp in exponent notation", "iss": "other", "aud": "capsara.api:app", "expRaw": "4.1024448e9", "expectedExpiresAtMs": 4102444800000, "messages": ["JWT issuer mismatch: expected 'capsara.api', got 'other'"] },
+      { "name": "negative exp", "iss": "other", "aud": "capsara.api:app", "exp": { "value": -5 }, "expectedExpiresAtMs": -5000, "messages": ["JWT issuer mismatch: expected 'capsara.api', got 'other'"] },
+      { "name": "exp finite but too large for milliseconds", "iss": "other", "aud": "capsara.api:app", "expRaw": "1e300", "expectedExpiresAtMs": null, "messages": ["JWT issuer mismatch: expected 'capsara.api', got 'other'"] },
+      { "name": "lone surrogate in issuer", "issRaw": "\"\\udc00x\"", "aud": "capsara.api:app", "messages": [] },
+      { "name": "lone surrogate in audience member", "iss": "capsara.api", "audRaw": "[\"\\udc00x\"]", "messages": [] },
+      { "name": "empty signature segment", "iss": "other", "aud": "capsara.api:app", "signature": "", "messages": ["JWT issuer mismatch: expected 'capsara.api', got 'other'"] },
+      { "name": "200-code-point non-BMP issuer is not truncated", "iss": "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00", "aud": "capsara.api:app", "messages": ["JWT issuer mismatch: expected 'capsara.api', got '\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00'"] },
+      { "name": "250-code-point non-BMP issuer", "iss": "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00", "aud": "capsara.api:app", "messages": ["JWT issuer mismatch: expected 'capsara.api', got '\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00...'"] }
+    ]
+  },
+  "limits": {
+    "fallback": { "maxFileSize": 52428800, "maxFilesPerCapsa": 500, "maxTotalSize": 1073741824, "maxRequestSize": 2147483648, "maxRequestFieldBytes": 67108864, "maxFilesPerRequest": 500, "maxExpirationDays": 3650 },
+    "cases": [
+      { "name": "missing fields take their own fallback", "body": { "maxFileSize": 1000 }, "expected": { "maxFileSize": 1000, "maxFilesPerCapsa": 500, "maxTotalSize": 1073741824, "maxRequestSize": 2147483648, "maxRequestFieldBytes": 67108864, "maxFilesPerRequest": 500, "maxExpirationDays": 3650 } },
+      { "name": "fractions floor bytes and ceil counts", "body": { "maxFileSize": 99.9, "maxFilesPerCapsa": 2.5, "maxExpirationDays": 1.5 }, "expected": { "maxFileSize": 99, "maxFilesPerCapsa": 3, "maxTotalSize": 1073741824, "maxRequestSize": 2147483648, "maxRequestFieldBytes": 67108864, "maxFilesPerRequest": 500, "maxExpirationDays": 1.5 } },
+      { "name": "fractions above one floor every limit but the file count", "body": { "maxFileSize": 2.5, "maxFilesPerCapsa": 2.5, "maxTotalSize": 2.5, "maxRequestSize": 2.5, "maxRequestFieldBytes": 2.5, "maxFilesPerRequest": 2.5, "maxExpirationDays": 2.5 }, "expected": { "maxFileSize": 2, "maxFilesPerCapsa": 3, "maxTotalSize": 2, "maxRequestSize": 2, "maxRequestFieldBytes": 2, "maxFilesPerRequest": 2, "maxExpirationDays": 2.5 } },
+      { "name": "fractions below one: file and total size reach 0, request limits and counts stay at least 1", "body": { "maxFileSize": 0.5, "maxFilesPerCapsa": 0.5, "maxTotalSize": 0.5, "maxRequestSize": 0.5, "maxRequestFieldBytes": 0.5, "maxFilesPerRequest": 0.5, "maxExpirationDays": 0.5 }, "expected": { "maxFileSize": 0, "maxFilesPerCapsa": 1, "maxTotalSize": 0, "maxRequestSize": 1, "maxRequestFieldBytes": 1, "maxFilesPerRequest": 1, "maxExpirationDays": 0.5 } },
+      { "name": "numeric string takes fallback", "body": { "maxFileSize": "100", "maxFilesPerCapsa": 7 }, "expected": { "maxFileSize": 52428800, "maxFilesPerCapsa": 7, "maxTotalSize": 1073741824, "maxRequestSize": 2147483648, "maxRequestFieldBytes": 67108864, "maxFilesPerRequest": 500, "maxExpirationDays": 3650 } },
+      { "name": "non-object body takes the whole fallback", "body": [1], "expected": { "maxFileSize": 52428800, "maxFilesPerCapsa": 500, "maxTotalSize": 1073741824, "maxRequestSize": 2147483648, "maxRequestFieldBytes": 67108864, "maxFilesPerRequest": 500, "maxExpirationDays": 3650 } }
+    ]
+  },
+  "invalidResponse": {
+    "code": "INVALID_RESPONSE",
+    "statusCode": 0,
+    "listMessage": "The server returned an unexpected capsa list response body.",
+    "partyKeysMessage": "The server returned an unexpected party keys response body.",
+    "authMessage": "The server returned an unexpected authentication response body."
+  },
+  "dates": {
+    "rule": "Use an RFC 3339 date-time with seconds and an explicit UTC offset (Z or +hh:mm/-hh:mm), for example 2030-01-01T00:00:00.000Z.",
+    "accepted": [
+      { "text": "2030-01-01T10:20:30Z", "ms": 1893493230000 },
+      { "text": "2030-01-01T10:20:30.400Z", "ms": 1893493230400 },
+      { "text": "2030-01-01T10:20:30.5Z", "ms": 1893493230500 },
+      { "text": "2030-01-01T10:20:30.123456Z", "ms": 1893493230123 },
+      { "text": "2030-01-01T10:20:30+00:00", "ms": 1893493230000 },
+      { "text": "2030-01-01T11:20:30+01:00", "ms": 1893493230000 },
+      { "text": "2030-01-01T05:20:30-05:00", "ms": 1893493230000 },
+      { "text": "2030-01-01T00:00:00+23:59", "ms": 1893369660000 },
+      { "text": "2030-01-01T23:59:59Z", "ms": 1893542399000 },
+      { "text": "2024-02-29T00:00:00Z", "ms": 1709164800000 }
+    ],
+    "rejected": [
+      "",
+      "not a date",
+      "1700000000",
+      "Jan 1, 2030",
+      "20300101",
+      "2030-1-1T10:20:30Z",
+      "2030-01-01",
+      "2030-01",
+      "2030",
+      "2030-01-01T10:20Z",
+      "2030-01-01T10:20",
+      "2030-01-01T10:20:30",
+      "2030-01-01T10:20:30.000",
+      "2030-01-01 10:20:30Z",
+      "2030-01-01t10:20:30Z",
+      "2030-01-01T10:20:30z",
+      "2030-01-01T10:20:30.Z",
+      "2030-01-01T10:20:30+0100",
+      "2030-01-01T10:20:30+01",
+      "2030-01-01T10:20:30+24:00",
+      "2030-01-01T10:20:30+01:60",
+      "2030-01-01T24:00:00Z",
+      "2030-01-01T10:60:30Z",
+      "2030-01-01T10:20:60Z",
+      "2030-13-01T10:20:30Z",
+      "2030-00-01T10:20:30Z",
+      "2030-02-30T10:20:30Z",
+      "2023-02-29T10:20:30Z",
+      "+002030-01-01T10:20:30Z",
+      " 2030-01-01T10:20:30Z",
+      "2030-01-01T10:20:30Z ",
+      "2030-01-01T10:20:30Zjunk",
+      "\u0662\u0660\u0663\u0660-01-01T00:00:00Z",
+      "2030-01-01T00:00:00.\u0663Z",
+      "\uff12\uff10\uff13\uff10-01-01T00:00:00Z",
+      "2030-01-01T10:20:30+\u0660\u0661:00"
+    ]
+  },
+  "structured": {
+    "senderMessage": "Structured data must be a JSON object (not an array, string, number or null).",
+    "receiverReason": "Structured data is not a JSON object",
+    "receiverCode": "CONTENT_DECRYPTION_FAILED",
+    "nonObjectJson": ["[1,2]", "\"text\"", "5", "null", "true"]
+  },
+  "partyKeys": {
+    "message": "The server returned an unexpected party keys response body.",
+    "valid": { "parties": [{ "id": "party_1", "publicKeyBundle": { "suite": "CAPSARA-PQ1", "mlKem1024PublicKey": "k", "ecdhP384PublicKey": "k", "mlDsa87PublicKey": "k", "ecdsaP384PublicKey": "k" }, "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" }, { "id": "party_2", "publicKeyBundle": { "suite": "CAPSARA-PQ1", "mlKem1024PublicKey": "k", "ecdhP384PublicKey": "k", "mlDsa87PublicKey": "k", "ecdsaP384PublicKey": "k" }, "fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "isDelegate": ["party_1"] }] },
+    "malformed": [
+      { "name": "body is an array", "body": [] },
+      { "name": "body is a string", "body": "ok" },
+      { "name": "parties missing", "body": {} },
+      { "name": "parties null", "body": { "parties": null } },
+      { "name": "parties is a string", "body": { "parties": "party_1" } },
+      { "name": "parties is an object", "body": { "parties": { "id": "party_1" } } },
+      { "name": "record is a string", "body": { "parties": [{ "id": "party_1", "publicKeyBundle": { "suite": "CAPSARA-PQ1", "mlKem1024PublicKey": "k", "ecdhP384PublicKey": "k", "mlDsa87PublicKey": "k", "ecdsaP384PublicKey": "k" }, "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" }, "party_2"] } },
+      { "name": "record without id", "body": { "parties": [{ "id": "party_1", "publicKeyBundle": { "suite": "CAPSARA-PQ1", "mlKem1024PublicKey": "k", "ecdhP384PublicKey": "k", "mlDsa87PublicKey": "k", "ecdsaP384PublicKey": "k" }, "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" }, { "publicKeyBundle": { "suite": "CAPSARA-PQ1", "mlKem1024PublicKey": "k", "ecdhP384PublicKey": "k", "mlDsa87PublicKey": "k", "ecdsaP384PublicKey": "k" }, "fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" }] } },
+      { "name": "record with an empty id", "body": { "parties": [{ "id": "party_1", "publicKeyBundle": { "suite": "CAPSARA-PQ1", "mlKem1024PublicKey": "k", "ecdhP384PublicKey": "k", "mlDsa87PublicKey": "k", "ecdsaP384PublicKey": "k" }, "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" }, { "id": "", "publicKeyBundle": { "suite": "CAPSARA-PQ1", "mlKem1024PublicKey": "k", "ecdhP384PublicKey": "k", "mlDsa87PublicKey": "k", "ecdsaP384PublicKey": "k" }, "fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" }] } },
+      { "name": "record with a numeric id", "body": { "parties": [{ "id": "party_1", "publicKeyBundle": { "suite": "CAPSARA-PQ1", "mlKem1024PublicKey": "k", "ecdhP384PublicKey": "k", "mlDsa87PublicKey": "k", "ecdsaP384PublicKey": "k" }, "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" }, { "id": 7, "publicKeyBundle": { "suite": "CAPSARA-PQ1", "mlKem1024PublicKey": "k", "ecdhP384PublicKey": "k", "mlDsa87PublicKey": "k", "ecdsaP384PublicKey": "k" }, "fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" }] } },
+      { "name": "record without publicKeyBundle", "body": { "parties": [{ "id": "party_1", "publicKeyBundle": { "suite": "CAPSARA-PQ1", "mlKem1024PublicKey": "k", "ecdhP384PublicKey": "k", "mlDsa87PublicKey": "k", "ecdsaP384PublicKey": "k" }, "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" }, { "id": "party_2", "fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" }] } },
+      { "name": "record with a null publicKeyBundle", "body": { "parties": [{ "id": "party_1", "publicKeyBundle": { "suite": "CAPSARA-PQ1", "mlKem1024PublicKey": "k", "ecdhP384PublicKey": "k", "mlDsa87PublicKey": "k", "ecdsaP384PublicKey": "k" }, "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" }, { "id": "party_2", "publicKeyBundle": null, "fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" }] } },
+      { "name": "record without fingerprint", "body": { "parties": [{ "id": "party_1", "publicKeyBundle": { "suite": "CAPSARA-PQ1", "mlKem1024PublicKey": "k", "ecdhP384PublicKey": "k", "mlDsa87PublicKey": "k", "ecdsaP384PublicKey": "k" }, "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" }, { "id": "party_2", "publicKeyBundle": { "suite": "CAPSARA-PQ1", "mlKem1024PublicKey": "k", "ecdhP384PublicKey": "k", "mlDsa87PublicKey": "k", "ecdsaP384PublicKey": "k" } }] } },
+      { "name": "record with a null fingerprint", "body": { "parties": [{ "id": "party_1", "publicKeyBundle": { "suite": "CAPSARA-PQ1", "mlKem1024PublicKey": "k", "ecdhP384PublicKey": "k", "mlDsa87PublicKey": "k", "ecdsaP384PublicKey": "k" }, "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" }, { "id": "party_2", "publicKeyBundle": { "suite": "CAPSARA-PQ1", "mlKem1024PublicKey": "k", "ecdhP384PublicKey": "k", "mlDsa87PublicKey": "k", "ecdsaP384PublicKey": "k" }, "fingerprint": null }] } },
+      { "name": "record with an empty fingerprint", "body": { "parties": [{ "id": "party_1", "publicKeyBundle": { "suite": "CAPSARA-PQ1", "mlKem1024PublicKey": "k", "ecdhP384PublicKey": "k", "mlDsa87PublicKey": "k", "ecdsaP384PublicKey": "k" }, "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" }, { "id": "party_2", "publicKeyBundle": { "suite": "CAPSARA-PQ1", "mlKem1024PublicKey": "k", "ecdhP384PublicKey": "k", "mlDsa87PublicKey": "k", "ecdsaP384PublicKey": "k" }, "fingerprint": "" }] } },
+      { "name": "record with a numeric fingerprint", "body": { "parties": [{ "id": "party_1", "publicKeyBundle": { "suite": "CAPSARA-PQ1", "mlKem1024PublicKey": "k", "ecdhP384PublicKey": "k", "mlDsa87PublicKey": "k", "ecdsaP384PublicKey": "k" }, "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" }, { "id": "party_2", "publicKeyBundle": { "suite": "CAPSARA-PQ1", "mlKem1024PublicKey": "k", "ecdhP384PublicKey": "k", "mlDsa87PublicKey": "k", "ecdsaP384PublicKey": "k" }, "fingerprint": 5 }] } },
+      { "name": "isDelegate null", "body": { "parties": [{ "id": "party_1", "publicKeyBundle": { "suite": "CAPSARA-PQ1", "mlKem1024PublicKey": "k", "ecdhP384PublicKey": "k", "mlDsa87PublicKey": "k", "ecdsaP384PublicKey": "k" }, "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" }, { "id": "party_2", "publicKeyBundle": { "suite": "CAPSARA-PQ1", "mlKem1024PublicKey": "k", "ecdhP384PublicKey": "k", "mlDsa87PublicKey": "k", "ecdsaP384PublicKey": "k" }, "fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "isDelegate": null }] } },
+      { "name": "isDelegate boolean", "body": { "parties": [{ "id": "party_1", "publicKeyBundle": { "suite": "CAPSARA-PQ1", "mlKem1024PublicKey": "k", "ecdhP384PublicKey": "k", "mlDsa87PublicKey": "k", "ecdsaP384PublicKey": "k" }, "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" }, { "id": "party_2", "publicKeyBundle": { "suite": "CAPSARA-PQ1", "mlKem1024PublicKey": "k", "ecdhP384PublicKey": "k", "mlDsa87PublicKey": "k", "ecdsaP384PublicKey": "k" }, "fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "isDelegate": true }] } },
+      { "name": "isDelegate string", "body": { "parties": [{ "id": "party_1", "publicKeyBundle": { "suite": "CAPSARA-PQ1", "mlKem1024PublicKey": "k", "ecdhP384PublicKey": "k", "mlDsa87PublicKey": "k", "ecdsaP384PublicKey": "k" }, "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" }, { "id": "party_2", "publicKeyBundle": { "suite": "CAPSARA-PQ1", "mlKem1024PublicKey": "k", "ecdhP384PublicKey": "k", "mlDsa87PublicKey": "k", "ecdsaP384PublicKey": "k" }, "fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "isDelegate": "party_1" }] } },
+      { "name": "isDelegate list with a non-string", "body": { "parties": [{ "id": "party_1", "publicKeyBundle": { "suite": "CAPSARA-PQ1", "mlKem1024PublicKey": "k", "ecdhP384PublicKey": "k", "mlDsa87PublicKey": "k", "ecdsaP384PublicKey": "k" }, "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" }, { "id": "party_2", "publicKeyBundle": { "suite": "CAPSARA-PQ1", "mlKem1024PublicKey": "k", "ecdhP384PublicKey": "k", "mlDsa87PublicKey": "k", "ecdsaP384PublicKey": "k" }, "fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "isDelegate": ["party_1", 7] }] } }
+    ]
+  },
+  "listPagination": {
+    "callerLimit": 7,
+    "message": "The server returned an unexpected capsa list response body.",
+    "accepted": [
+      { "name": "no pagination key", "body": { "capsas": [{ "id": "capsa_1", "createdAt": "2030-01-01T00:00:00.000Z", "creator": "party_creator", "status": "active" }] }, "limit": 7, "hasMore": false, "nextCursor": null, "prevCursor": null },
+      { "name": "pagination null", "body": { "capsas": [{ "id": "capsa_1", "createdAt": "2030-01-01T00:00:00.000Z", "creator": "party_creator", "status": "active" }], "pagination": null }, "limit": 7, "hasMore": false, "nextCursor": null, "prevCursor": null },
+      { "name": "pagination empty", "body": { "capsas": [{ "id": "capsa_1", "createdAt": "2030-01-01T00:00:00.000Z", "creator": "party_creator", "status": "active" }], "pagination": {} }, "limit": 7, "hasMore": false, "nextCursor": null, "prevCursor": null },
+      { "name": "every pagination field null", "body": { "capsas": [{ "id": "capsa_1", "createdAt": "2030-01-01T00:00:00.000Z", "creator": "party_creator", "status": "active" }], "pagination": { "limit": null, "hasMore": null, "nextCursor": null, "prevCursor": null } }, "limit": 7, "hasMore": false, "nextCursor": null, "prevCursor": null },
+      { "name": "pagination sent", "body": { "capsas": [{ "id": "capsa_1", "createdAt": "2030-01-01T00:00:00.000Z", "creator": "party_creator", "status": "active" }], "pagination": { "limit": 25, "hasMore": true, "nextCursor": "c_next", "prevCursor": "c_prev" } }, "limit": 25, "hasMore": true, "nextCursor": "c_next", "prevCursor": "c_prev" },
+      { "name": "limit zero", "body": { "capsas": [], "pagination": { "limit": 0, "hasMore": false } }, "limit": 0, "hasMore": false, "nextCursor": null, "prevCursor": null },
+      { "name": "limit is an integral float", "body": { "capsas": [], "pagination": { "limit": 20.0, "hasMore": false } }, "limit": 20, "hasMore": false, "nextCursor": null, "prevCursor": null },
+      { "name": "limit at the Int32 maximum", "body": { "capsas": [], "pagination": { "limit": 2147483647, "hasMore": false } }, "limit": 2147483647, "hasMore": false, "nextCursor": null, "prevCursor": null }
+    ],
+    "rejected": [
+      { "name": "pagination is a string", "body": { "capsas": [], "pagination": "x" } },
+      { "name": "pagination is an array", "body": { "capsas": [], "pagination": [] } },
+      { "name": "pagination is a number", "body": { "capsas": [], "pagination": 5 } },
+      { "name": "limit is fractional", "body": { "capsas": [], "pagination": { "limit": 20.5 } } },
+      { "name": "limit is negative", "body": { "capsas": [], "pagination": { "limit": -1 } } },
+      { "name": "limit is above the Int32 maximum", "body": { "capsas": [], "pagination": { "limit": 2147483648 } } },
+      { "name": "limit is far above the Int32 maximum", "body": { "capsas": [], "pagination": { "limit": 3000000000 } } },
+      { "name": "limit is a string", "body": { "capsas": [], "pagination": { "limit": "20" } } },
+      { "name": "limit is a boolean", "body": { "capsas": [], "pagination": { "limit": true } } },
+      { "name": "hasMore is a string", "body": { "capsas": [], "pagination": { "hasMore": "yes" } } },
+      { "name": "hasMore is a number", "body": { "capsas": [], "pagination": { "hasMore": 1 } } },
+      { "name": "nextCursor is a number", "body": { "capsas": [], "pagination": { "nextCursor": 5 } } },
+      { "name": "prevCursor is an object", "body": { "capsas": [], "pagination": { "prevCursor": {} } } }
+    ]
+  },
+  "wire": {
+    "expiration": { "instant": "2035-01-01T00:00:00Z", "uploadText": "2035-01-01T00:00:00.000Z" },
+    "keychainEntryKeys": ["party", "encryptedKey", "kemCiphertext", "iv", "salt", "fingerprint", "permissions", "actingFor"]
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "schema": "capsara-pq1-vectors/1",
+  "kind": "encoding",
+  "suite": "CAPSARA-PQ1",
+  "spec": "spec/pq1/SPEC.md@d2406bff9369377cfac0636f90c7b46d08161bd9",
+  "generator": {
+    "name": "pq1-vector-generator",
+    "version": "1.0.0",
+    "runtime": "v24.23.0"
+  },
+  "uploadExpiresAt": "2027-01-31T00:00:00.000Z",
+  "vectors": [
+    {
+      "id": "encoding-001",
+      "description": "Valid 12-byte IV: 16 characters, no unused bits.",
+      "field": "iv",
+      "requiredLength": 12,
+      "input": "PYheL4zCvp5Xc-h4",
+      "valid": true,
+      "bytesHex": "3d885e2f8cc2be9e5773e878"
+    },
+    {
+      "id": "encoding-002",
+      "description": "Valid 16-byte salt: 22 characters, 4 unused bits that are zero.",
+      "field": "salt",
+      "requiredLength": 16,
+      "input": "WPnXU-riVydaYbdakaZpXQ",
+      "valid": true,
+      "bytesHex": "58f9d753eae257275a61b75a91a6695d"
+    },
+    {
+      "id": "encoding-003",
+      "description": "Valid 48-byte wrapped key: 64 characters.",
+      "field": "encryptedKey",
+      "requiredLength": 48,
+      "input": "szEOo0hDzY2t1xgqVHW1GNeY9k_Noo28qd7yujKov-tvx7Muj5fc4NGH6rqdGzrC",
+      "valid": true,
+      "bytesHex": "b3310ea34843cd8dadd7182a5475b518d798f64fcda28dbca9def2ba32a8bfeb6fc7b32e8f97dce0d187eaba9d1b3ac2"
+    },
+    {
+      "id": "encoding-004",
+      "description": "Valid 32-byte ML-DSA seed: 43 characters, 2 unused bits that are zero.",
+      "field": "mlDsa87Seed",
+      "requiredLength": 32,
+      "input": "OeEMxtjdJ5bCFNMxSa7wxSnyQpiH_8stB8ojuu8A9kE",
+      "valid": true,
+      "bytesHex": "39e10cc6d8dd2796c214d33149aef0c529f2429887ffcb2d07ca23baef00f641"
+    },
+    {
+      "id": "encoding-005",
+      "description": "Valid 64-byte ML-KEM seed: 86 characters.",
+      "field": "mlKem1024Seed",
+      "requiredLength": 64,
+      "input": "1pUfjIaLxjDZ8FbCC6Q-vpcpq9R-6c-wgF7nDCM7QwzeiWrfTVNWOQUbj61Cq_7UgWo77FRk3Zej6ZuFHnuhkg",
+      "valid": true,
+      "bytesHex": "d6951f8c868bc630d9f056c20ba43ebe9729abd47ee9cfb0805ee70c233b430cde896adf4d535639051b8fad42abfed4816a3bec5464dd97a3e99b851e7ba192"
+    },
+    {
+      "id": "encoding-006",
+      "description": "Valid 48-byte P-384 scalar: 64 characters.",
+      "field": "ecdhP384PrivateKey",
+      "requiredLength": 48,
+      "input": "HFRED58Gg7h_J2aTSizAeZytBbxUorcrCLfm4Ho6IXadFKWnrdPkd9j-0qaAz-pK",
+      "valid": true,
+      "bytesHex": "1c54440f9f0683b87f2766934a2cc0799cad05bc54a2b72b08b7e6e07a3a21769d14a5a7add3e477d8fed2a680cfea4a"
+    },
+    {
+      "id": "encoding-007",
+      "description": "Valid IV made only of the character \"-\" (value 62).",
+      "field": "iv",
+      "requiredLength": 12,
+      "input": "----------------",
+      "valid": true,
+      "bytesHex": "fbefbefbefbefbefbefbefbe"
+    },
+    {
+      "id": "encoding-008",
+      "description": "Valid IV made only of the character \"_\" (value 63).",
+      "field": "iv",
+      "requiredLength": 12,
+      "input": "________________",
+      "valid": true,
+      "bytesHex": "ffffffffffffffffffffffff"
+    },
+    {
+      "id": "encoding-009",
+      "description": "Standard-alphabet \"+\" in place of \"-\": not in the base64url alphabet.",
+      "field": "iv",
+      "requiredLength": 12,
+      "input": "++++++++++++++++",
+      "valid": false
+    },
+    {
+      "id": "encoding-010",
+      "description": "Standard-alphabet \"/\" in place of \"_\": not in the base64url alphabet.",
+      "field": "iv",
+      "requiredLength": 12,
+      "input": "////////////////",
+      "valid": false
+    },
+    {
+      "id": "encoding-011",
+      "description": "Padding: the valid salt with \"==\" appended.",
+      "field": "salt",
+      "requiredLength": 16,
+      "input": "WPnXU-riVydaYbdakaZpXQ==",
+      "valid": false
+    },
+    {
+      "id": "encoding-012",
+      "description": "Padding: the valid ML-DSA seed with \"=\" appended.",
+      "field": "mlDsa87Seed",
+      "requiredLength": 32,
+      "input": "OeEMxtjdJ5bCFNMxSa7wxSnyQpiH_8stB8ojuu8A9kE=",
+      "valid": false
+    },
+    {
+      "id": "encoding-013",
+      "description": "Padding on a value that needs none: the valid IV with \"=\" appended.",
+      "field": "iv",
+      "requiredLength": 12,
+      "input": "PYheL4zCvp5Xc-h4=",
+      "valid": false
+    },
+    {
+      "id": "encoding-014",
+      "description": "Whitespace: the valid IV followed by a line feed.",
+      "field": "iv",
+      "requiredLength": 12,
+      "input": "PYheL4zCvp5Xc-h4\n",
+      "valid": false
+    },
+    {
+      "id": "encoding-015",
+      "description": "Whitespace: the valid IV preceded by a space.",
+      "field": "iv",
+      "requiredLength": 12,
+      "input": " PYheL4zCvp5Xc-h4",
+      "valid": false
+    },
+    {
+      "id": "encoding-016",
+      "description": "Whitespace: the valid IV with a space after its eighth character.",
+      "field": "iv",
+      "requiredLength": 12,
+      "input": "PYheL4zC vp5Xc-h4",
+      "valid": false
+    },
+    {
+      "id": "encoding-017",
+      "description": "Whitespace: the valid wrapped key split by a carriage return and line feed.",
+      "field": "encryptedKey",
+      "requiredLength": 48,
+      "input": "szEOo0hDzY2t1xgqVHW1GNeY9k_Noo28\r\nqd7yujKov-tvx7Muj5fc4NGH6rqdGzrC",
+      "valid": false
+    },
+    {
+      "id": "encoding-018",
+      "description": "Length 1 modulo 4: the valid IV with one character appended (17 characters).",
+      "field": "iv",
+      "requiredLength": 12,
+      "input": "PYheL4zCvp5Xc-h4A",
+      "valid": false
+    },
+    {
+      "id": "encoding-019",
+      "description": "Non-zero trailing bits: the valid salt with its last character changed to the one whose value is the original OR 1. A lenient decoder returns the same 16 bytes.",
+      "field": "salt",
+      "requiredLength": 16,
+      "input": "WPnXU-riVydaYbdakaZpXR",
+      "valid": false
+    },
+    {
+      "id": "encoding-020",
+      "description": "Non-zero trailing bits: the valid ML-DSA seed with its last character changed the same way. A lenient decoder returns the same 32 bytes.",
+      "field": "mlDsa87Seed",
+      "requiredLength": 32,
+      "input": "OeEMxtjdJ5bCFNMxSa7wxSnyQpiH_8stB8ojuu8A9kF",
+      "valid": false
+    },
+    {
+      "id": "encoding-021",
+      "description": "Wrong length: 11 bytes where 12 are required.",
+      "field": "iv",
+      "requiredLength": 12,
+      "input": "PYheL4zCvp5Xc-g",
+      "valid": false
+    },
+    {
+      "id": "encoding-022",
+      "description": "Wrong length: 13 bytes where 12 are required.",
+      "field": "iv",
+      "requiredLength": 12,
+      "input": "PYheL4zCvp5Xc-h4AA",
+      "valid": false
+    },
+    {
+      "id": "encoding-023",
+      "description": "Wrong length: 15 bytes where 16 are required.",
+      "field": "salt",
+      "requiredLength": 16,
+      "input": "WPnXU-riVydaYbdakaZp",
+      "valid": false
+    },
+    {
+      "id": "encoding-024",
+      "description": "Wrong length: 17 bytes where 16 are required.",
+      "field": "salt",
+      "requiredLength": 16,
+      "input": "WPnXU-riVydaYbdakaZpXQA",
+      "valid": false
+    },
+    {
+      "id": "encoding-025",
+      "description": "Wrong length: 47 bytes where 48 are required.",
+      "field": "encryptedKey",
+      "requiredLength": 48,
+      "input": "szEOo0hDzY2t1xgqVHW1GNeY9k_Noo28qd7yujKov-tvx7Muj5fc4NGH6rqdGzo",
+      "valid": false
+    },
+    {
+      "id": "encoding-026",
+      "description": "Wrong length: the empty string where 12 bytes are required.",
+      "field": "iv",
+      "requiredLength": 12,
+      "input": "",
+      "valid": false
+    },
+    {
+      "id": "encoding-027",
+      "description": "A character outside the alphabet: the valid IV with its first character replaced by \".\".",
+      "field": "iv",
+      "requiredLength": 12,
+      "input": ".YheL4zCvp5Xc-h4",
+      "valid": false
+    },
+    {
+      "id": "encoding-028",
+      "description": "Hexadecimal where base64url is required: 24 hex characters decode to 18 bytes, not 12.",
+      "field": "iv",
+      "requiredLength": 12,
+      "input": "3d885e2f8cc2be9e5773e878",
+      "valid": false
+    }
+  ]
+}

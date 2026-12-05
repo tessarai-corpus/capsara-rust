@@ -1,0 +1,74 @@
+# cargo-deny configuration: `cargo deny check` runs in CI and covers
+# security advisories, licences, duplicate or banned crates and dependency sources.
+
+[graph]
+# The platforms the SDK is built for; crates that only appear on other targets are not checked.
+targets = [
+    { triple = "x86_64-unknown-linux-gnu" },
+    { triple = "aarch64-unknown-linux-gnu" },
+    { triple = "x86_64-pc-windows-msvc" },
+    { triple = "x86_64-apple-darwin" },
+    { triple = "aarch64-apple-darwin" },
+]
+all-features = true
+
+[advisories]
+version = 2
+db-path = "~/.cargo/advisory-db"
+db-urls = ["https://github.com/rustsec/advisory-db"]
+yanked = "deny"
+# Advisories accepted after review go here with the reason, e.g.
+# { id = "RUSTSEC-0000-0000", reason = "..." }
+ignore = []
+
+[licenses]
+version = 2
+# Every licence in the dependency tree as of 2.0.1; a new one fails the check until it is
+# reviewed and added here.
+allow = [
+    # The SDK and its crypto crate: the Capsara SDK License (not an SPDX identifier), see the
+    # clarifies below.
+    "LicenseRef-Capsara-SDK-License",
+    "MIT",
+    "MIT-0",
+    "Apache-2.0",
+    "BSD-3-Clause",
+    "ISC",
+    "Unicode-3.0",
+    "Zlib",
+    "0BSD",
+    "CC0-1.0",
+    "Unlicense",
+    "BSL-1.0",
+]
+confidence-threshold = 0.8
+
+# The SDK declares `license-file` rather than an SPDX `license`; the hash pins the LICENSE text
+# so the clarification lapses when the licence changes.
+[[licenses.clarify]]
+crate = "capsara-sdk"
+expression = "LicenseRef-Capsara-SDK-License"
+license-files = [{ path = "LICENSE", hash = 0xaf4fa47f }]
+
+# The crypto crate carries a copy of the same LICENSE, so that it can be packaged on its own.
+[[licenses.clarify]]
+crate = "capsara-crypto"
+expression = "LicenseRef-Capsara-SDK-License"
+license-files = [{ path = "LICENSE", hash = 0xaf4fa47f }]
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+highlight = "all"
+deny = [
+    # TLS and cryptography come from rustls over aws-lc-rs; no OpenSSL and no second crypto stack.
+    { crate = "openssl", reason = "TLS and crypto come from rustls and aws-lc-rs" },
+    { crate = "openssl-sys", reason = "TLS and crypto come from rustls and aws-lc-rs" },
+    { crate = "native-tls", reason = "TLS comes from rustls" },
+    { crate = "ring", reason = "cryptography comes from aws-lc-rs" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

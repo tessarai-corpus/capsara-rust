@@ -1,0 +1,9 @@
+# The fixture files are compared byte for byte (`node gen/main.ts --check`) and hashed by their
+# consumers, so line endings are fixed and the encrypted file blobs are never converted.
+*.json text eol=lf
+*.ts text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+capsa-*/* binary
+negative-blobs/* binary
+file-digest-blobs/* binary

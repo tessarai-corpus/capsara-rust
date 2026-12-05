@@ -1,0 +1,299 @@
+{
+  "schema": "capsara-pq1-vectors/1",
+  "kind": "file-digest",
+  "suite": "CAPSARA-PQ1",
+  "spec": "spec/pq1/SPEC.md@d2406bff9369377cfac0636f90c7b46d08161bd9",
+  "generator": {
+    "name": "pq1-vector-generator",
+    "version": "1.0.0",
+    "runtime": "v24.23.0"
+  },
+  "uploadExpiresAt": "2027-01-31T00:00:00.000Z",
+  "vectors": [
+    {
+      "id": "file-digest-001",
+      "description": "Every optional member present: compressed, compressionAlgorithm, originalSize and transform. The encrypted values are derived filler of the right lengths, not real ciphertext.",
+      "file": {
+        "fileId": "file_9U10hmj9GAL_zFu3.enc",
+        "encryptedFilename": "VVLfEKMVQ5hVaCiUuUHEaLQcwwjF5r3vwFIkPA",
+        "filenameIV": "w47xwAyDRc5Z25wT",
+        "filenameAuthTag": "tI8RPq2YksUSMxs97wdV_A",
+        "iv": "vg6Qeykb4TbnCwbE",
+        "authTag": "oDVzcL0tFDfPlkC3TFAw5w",
+        "mimetype": "application/pdf",
+        "size": 48213,
+        "hash": "7864827d2eb1d2c3d231e125438251d4202a1ebe0a677742aa82442db35528ac",
+        "hashAlgorithm": "SHA-256",
+        "compressed": true,
+        "compressionAlgorithm": "gzip",
+        "originalSize": 190044,
+        "transform": "https://transforms.example.com/redact/v1"
+      },
+      "filenameSha256Hex": "8fa3e075ff3833cbe84fce44950ebe1dabd371848557a7080ec677fe3650fed0",
+      "digestInputHex": "001966696c655f39553130686d6a3947414c5f7a4675332e656e6300207864827d2eb1d2c3d231e125438251d4202a1ebe0a677742aa82442db35528ac000cbe0e907b291be136e70b06c4000cc38ef1c00c8345ce59db9c1300208fa3e075ff3833cbe84fce44950ebe1dabd371848557a7080ec677fe3650fed00010a0357370bd2d1437cf9640b74c5030e7000000000000bc55000f6170706c69636174696f6e2f706466010004677a6970000000000002e65c002868747470733a2f2f7472616e73666f726d732e6578616d706c652e636f6d2f7265646163742f7631",
+      "fileDigest": "58b21bfbbb53a87093c3d3b39db18b9062f6740a2ca20658a0988548425f87ab"
+    },
+    {
+      "id": "file-digest-002",
+      "description": "Every optional member absent: the digest uses 0 for compressed, the empty string for compressionAlgorithm and transform, and 0 for originalSize.",
+      "file": {
+        "fileId": "file_-bdH4IUiwlUzTwO_.enc",
+        "encryptedFilename": "lptQqDDzNvSfNJ48",
+        "filenameIV": "geLl1PngE5GBzYxk",
+        "filenameAuthTag": "Z-88Rlvia8cXDWkeR2lHMw",
+        "iv": "YNLkI4seJAhjkazy",
+        "authTag": "lFDepwMofU7Qz7uAfE99XQ",
+        "mimetype": "text/plain",
+        "size": 1024,
+        "hash": "ebc5d54904e5097ad812fcde1c53df62b5c432de1ff5c98de1a4fe00926731fa",
+        "hashAlgorithm": "SHA-256"
+      },
+      "filenameSha256Hex": "d484965b3830f4d0bf3e2eca8c08d0da78d44e03716b4271d3d9ba0b1404350c",
+      "digestInputHex": "001966696c655f2d62644834495569776c557a54774f5f2e656e630020ebc5d54904e5097ad812fcde1c53df62b5c432de1ff5c98de1a4fe00926731fa000c60d2e4238b1e24086391acf2000c81e2e5d4f9e0139181cd8c640020d484965b3830f4d0bf3e2eca8c08d0da78d44e03716b4271d3d9ba0b1404350c00109450dea703287d4ed0cfbb807c4f7d5d0000000000000400000a746578742f706c61696e00000000000000000000000000",
+      "fileDigest": "1376a06d90acb6c575c696b533cff6235be9ad33096905ecb0d249e813aa8018"
+    },
+    {
+      "id": "file-digest-003",
+      "description": "The file of file-digest-002 with compressed: false written out. Same digest: an absent value and its default encode the same.",
+      "file": {
+        "fileId": "file_-bdH4IUiwlUzTwO_.enc",
+        "encryptedFilename": "lptQqDDzNvSfNJ48",
+        "filenameIV": "geLl1PngE5GBzYxk",
+        "filenameAuthTag": "Z-88Rlvia8cXDWkeR2lHMw",
+        "iv": "YNLkI4seJAhjkazy",
+        "authTag": "lFDepwMofU7Qz7uAfE99XQ",
+        "mimetype": "text/plain",
+        "size": 1024,
+        "hash": "ebc5d54904e5097ad812fcde1c53df62b5c432de1ff5c98de1a4fe00926731fa",
+        "hashAlgorithm": "SHA-256",
+        "compressed": false
+      },
+      "filenameSha256Hex": "d484965b3830f4d0bf3e2eca8c08d0da78d44e03716b4271d3d9ba0b1404350c",
+      "digestInputHex": "001966696c655f2d62644834495569776c557a54774f5f2e656e630020ebc5d54904e5097ad812fcde1c53df62b5c432de1ff5c98de1a4fe00926731fa000c60d2e4238b1e24086391acf2000c81e2e5d4f9e0139181cd8c640020d484965b3830f4d0bf3e2eca8c08d0da78d44e03716b4271d3d9ba0b1404350c00109450dea703287d4ed0cfbb807c4f7d5d0000000000000400000a746578742f706c61696e00000000000000000000000000",
+      "fileDigest": "1376a06d90acb6c575c696b533cff6235be9ad33096905ecb0d249e813aa8018"
+    },
+    {
+      "id": "file-digest-004",
+      "description": "The file of file-digest-002 with a transform (a party-scoped reference) and nothing else changed. The digest differs.",
+      "file": {
+        "fileId": "file_-bdH4IUiwlUzTwO_.enc",
+        "encryptedFilename": "lptQqDDzNvSfNJ48",
+        "filenameIV": "geLl1PngE5GBzYxk",
+        "filenameAuthTag": "Z-88Rlvia8cXDWkeR2lHMw",
+        "iv": "YNLkI4seJAhjkazy",
+        "authTag": "lFDepwMofU7Qz7uAfE99XQ",
+        "mimetype": "text/plain",
+        "size": 1024,
+        "hash": "ebc5d54904e5097ad812fcde1c53df62b5c432de1ff5c98de1a4fe00926731fa",
+        "hashAlgorithm": "SHA-256",
+        "transform": "@party_kzX8fGUu4nLxeRprEeqil/tr_redact"
+      },
+      "filenameSha256Hex": "d484965b3830f4d0bf3e2eca8c08d0da78d44e03716b4271d3d9ba0b1404350c",
+      "digestInputHex": "001966696c655f2d62644834495569776c557a54774f5f2e656e630020ebc5d54904e5097ad812fcde1c53df62b5c432de1ff5c98de1a4fe00926731fa000c60d2e4238b1e24086391acf2000c81e2e5d4f9e0139181cd8c640020d484965b3830f4d0bf3e2eca8c08d0da78d44e03716b4271d3d9ba0b1404350c00109450dea703287d4ed0cfbb807c4f7d5d0000000000000400000a746578742f706c61696e000000000000000000000000264070617274795f6b7a583866475575346e4c7865527072456571696c2f74725f726564616374",
+      "fileDigest": "8eeb1192d458431b98b1f33dbb18e7482bd8deb0b980339937c6900e42a300f5"
+    },
+    {
+      "id": "file-digest-005",
+      "description": "The file of file-digest-002 with another fileId and nothing else changed. The digest differs: the fileId names the blob that is fetched.",
+      "file": {
+        "fileId": "file_Fk082Ii_pio2Lbof.enc",
+        "encryptedFilename": "lptQqDDzNvSfNJ48",
+        "filenameIV": "geLl1PngE5GBzYxk",
+        "filenameAuthTag": "Z-88Rlvia8cXDWkeR2lHMw",
+        "iv": "YNLkI4seJAhjkazy",
+        "authTag": "lFDepwMofU7Qz7uAfE99XQ",
+        "mimetype": "text/plain",
+        "size": 1024,
+        "hash": "ebc5d54904e5097ad812fcde1c53df62b5c432de1ff5c98de1a4fe00926731fa",
+        "hashAlgorithm": "SHA-256"
+      },
+      "filenameSha256Hex": "d484965b3830f4d0bf3e2eca8c08d0da78d44e03716b4271d3d9ba0b1404350c",
+      "digestInputHex": "001966696c655f466b30383249695f70696f324c626f662e656e630020ebc5d54904e5097ad812fcde1c53df62b5c432de1ff5c98de1a4fe00926731fa000c60d2e4238b1e24086391acf2000c81e2e5d4f9e0139181cd8c640020d484965b3830f4d0bf3e2eca8c08d0da78d44e03716b4271d3d9ba0b1404350c00109450dea703287d4ed0cfbb807c4f7d5d0000000000000400000a746578742f706c61696e00000000000000000000000000",
+      "fileDigest": "f51bd2ab4df2bbfe3cd2427e508abee3bcb78852c25437450396eb8d39379672"
+    },
+    {
+      "id": "file-digest-006",
+      "description": "The file of file-digest-002 with another hash and nothing else changed. The digest differs: the hash of the encrypted blob is inside the file digest.",
+      "file": {
+        "fileId": "file_-bdH4IUiwlUzTwO_.enc",
+        "encryptedFilename": "lptQqDDzNvSfNJ48",
+        "filenameIV": "geLl1PngE5GBzYxk",
+        "filenameAuthTag": "Z-88Rlvia8cXDWkeR2lHMw",
+        "iv": "YNLkI4seJAhjkazy",
+        "authTag": "lFDepwMofU7Qz7uAfE99XQ",
+        "mimetype": "text/plain",
+        "size": 1024,
+        "hash": "db7909d1dfcdd68ca139e22198cc20dfd4d0171f3dbe03117c96e14fb6ce25d0",
+        "hashAlgorithm": "SHA-256"
+      },
+      "filenameSha256Hex": "d484965b3830f4d0bf3e2eca8c08d0da78d44e03716b4271d3d9ba0b1404350c",
+      "digestInputHex": "001966696c655f2d62644834495569776c557a54774f5f2e656e630020db7909d1dfcdd68ca139e22198cc20dfd4d0171f3dbe03117c96e14fb6ce25d0000c60d2e4238b1e24086391acf2000c81e2e5d4f9e0139181cd8c640020d484965b3830f4d0bf3e2eca8c08d0da78d44e03716b4271d3d9ba0b1404350c00109450dea703287d4ed0cfbb807c4f7d5d0000000000000400000a746578742f706c61696e00000000000000000000000000",
+      "fileDigest": "39274ac4b8b1ff28f938db2b94b373b4b31658d1d51a03b2d42370023b775551"
+    },
+    {
+      "id": "file-digest-007",
+      "description": "The file of file-digest-002 with another iv and nothing else changed. The digest differs.",
+      "file": {
+        "fileId": "file_-bdH4IUiwlUzTwO_.enc",
+        "encryptedFilename": "lptQqDDzNvSfNJ48",
+        "filenameIV": "geLl1PngE5GBzYxk",
+        "filenameAuthTag": "Z-88Rlvia8cXDWkeR2lHMw",
+        "iv": "3tzzx3E9voyIGfNR",
+        "authTag": "lFDepwMofU7Qz7uAfE99XQ",
+        "mimetype": "text/plain",
+        "size": 1024,
+        "hash": "ebc5d54904e5097ad812fcde1c53df62b5c432de1ff5c98de1a4fe00926731fa",
+        "hashAlgorithm": "SHA-256"
+      },
+      "filenameSha256Hex": "d484965b3830f4d0bf3e2eca8c08d0da78d44e03716b4271d3d9ba0b1404350c",
+      "digestInputHex": "001966696c655f2d62644834495569776c557a54774f5f2e656e630020ebc5d54904e5097ad812fcde1c53df62b5c432de1ff5c98de1a4fe00926731fa000cdedcf3c7713dbe8c8819f351000c81e2e5d4f9e0139181cd8c640020d484965b3830f4d0bf3e2eca8c08d0da78d44e03716b4271d3d9ba0b1404350c00109450dea703287d4ed0cfbb807c4f7d5d0000000000000400000a746578742f706c61696e00000000000000000000000000",
+      "fileDigest": "a58ad9a23937575a77cbb21f71ccc52e6abb2776d652000f7517e8309d6a286d"
+    },
+    {
+      "id": "file-digest-008",
+      "description": "The file of file-digest-002 with another filenameIV and nothing else changed. The digest differs.",
+      "file": {
+        "fileId": "file_-bdH4IUiwlUzTwO_.enc",
+        "encryptedFilename": "lptQqDDzNvSfNJ48",
+        "filenameIV": "LdcBy7fkVse8WTI4",
+        "filenameAuthTag": "Z-88Rlvia8cXDWkeR2lHMw",
+        "iv": "YNLkI4seJAhjkazy",
+        "authTag": "lFDepwMofU7Qz7uAfE99XQ",
+        "mimetype": "text/plain",
+        "size": 1024,
+        "hash": "ebc5d54904e5097ad812fcde1c53df62b5c432de1ff5c98de1a4fe00926731fa",
+        "hashAlgorithm": "SHA-256"
+      },
+      "filenameSha256Hex": "d484965b3830f4d0bf3e2eca8c08d0da78d44e03716b4271d3d9ba0b1404350c",
+      "digestInputHex": "001966696c655f2d62644834495569776c557a54774f5f2e656e630020ebc5d54904e5097ad812fcde1c53df62b5c432de1ff5c98de1a4fe00926731fa000c60d2e4238b1e24086391acf2000c2dd701cbb7e456c7bc5932380020d484965b3830f4d0bf3e2eca8c08d0da78d44e03716b4271d3d9ba0b1404350c00109450dea703287d4ed0cfbb807c4f7d5d0000000000000400000a746578742f706c61696e00000000000000000000000000",
+      "fileDigest": "547ac231c0114936089d447375def51cd8aa5044208c71bc534ba4a25bf28ea1"
+    },
+    {
+      "id": "file-digest-009",
+      "description": "A size and an originalSize above 2^32: both are 8-byte big-endian fields.",
+      "file": {
+        "fileId": "file_xTIlzTpN5YrPN7E4.enc",
+        "encryptedFilename": "3DgTAc-Px8sNOxqOOza6oQ30nXfQ6W3rMMxx-7KDxDGyrVyT3TtECg",
+        "filenameIV": "8-OksuA5kyycQNBw",
+        "filenameAuthTag": "VBw0En419EuY5RFoXiTjZw",
+        "iv": "gQIwyVod71Ny9gLa",
+        "authTag": "El76yR64WzNG2fHSMXgTPg",
+        "mimetype": "application/octet-stream",
+        "size": 5000000000,
+        "hash": "b6de232ebfa948665b66c95e720022cb1a3e3a51d1da61e43987100918662f77",
+        "hashAlgorithm": "SHA-256",
+        "compressed": true,
+        "compressionAlgorithm": "gzip",
+        "originalSize": 6100000123
+      },
+      "filenameSha256Hex": "5e38cbd8360c4d2e15afe6d5774b04b80d76c769d6f7ececf4121b6f8ec92db1",
+      "digestInputHex": "001966696c655f7854496c7a54704e355972504e3745342e656e630020b6de232ebfa948665b66c95e720022cb1a3e3a51d1da61e43987100918662f77000c810230c95a1def5372f602da000cf3e3a4b2e039932c9c40d07000205e38cbd8360c4d2e15afe6d5774b04b80d76c769d6f7ececf4121b6f8ec92db10010125efac91eb85b3346d9f1d23178133e000000012a05f20000186170706c69636174696f6e2f6f637465742d73747265616d010004677a6970000000016b969d7b0000",
+      "fileDigest": "df7722ed136135302b3947af27a654411f8be706580a345bfd488cdcb0a57fbd"
+    },
+    {
+      "id": "file-digest-010",
+      "description": "The largest size, 2^53 - 1, with a one-byte encrypted filename and a mimetype with a structured-syntax suffix; the mimetype is hashed exactly as written.",
+      "file": {
+        "fileId": "file_KM4fBsinU38r_vV8.enc",
+        "encryptedFilename": "4Q",
+        "filenameIV": "3mM5GIaK32FchAhw",
+        "filenameAuthTag": "IuPAR6_blXwSyWTlLrJFdQ",
+        "iv": "uutZHKSQLSMu8THn",
+        "authTag": "6UNp-pfZANKYW4Hw1j4VKQ",
+        "mimetype": "application/vnd.capsara.test+json",
+        "size": 9007199254740991,
+        "hash": "fa5de7eac9a537b5f3d526d88d026da272c3db81b66e865887aa7d212f11dfdc",
+        "hashAlgorithm": "SHA-256"
+      },
+      "filenameSha256Hex": "aa8b976e3ca00d3fb462a3ef99c6670f799eaf26135feb06acf25f4ce8910ff5",
+      "digestInputHex": "001966696c655f4b4d34664273696e553338725f7656382e656e630020fa5de7eac9a537b5f3d526d88d026da272c3db81b66e865887aa7d212f11dfdc000cbaeb591ca4902d232ef131e7000cde633918868adf615c8408700020aa8b976e3ca00d3fb462a3ef99c6670f799eaf26135feb06acf25f4ce8910ff50010e94369fa97d900d2985b81f0d63e1529001fffffffffffff00216170706c69636174696f6e2f766e642e636170736172612e746573742b6a736f6e00000000000000000000000000",
+      "fileDigest": "fd5548e1dd916aff8f33d90023e2d0a40316928df90f64a929ab6b5f656d3dcf"
+    },
+    {
+      "id": "file-digest-011",
+      "description": "File 0 of the worked example in SPEC.md section 8.8 (byte patterns).",
+      "file": {
+        "fileId": "file_AAAAAAAAAAAAAAAA.enc",
+        "encryptedFilename": "wcHBwcHBwcHBwcHBwcHBwcHBwcE",
+        "filenameIV": "4eHh4eHh4eHh4eHh",
+        "filenameAuthTag": "0dHR0dHR0dHR0dHR0dHR0Q",
+        "iv": "8fHx8fHx8fHx8fHx",
+        "authTag": "sbGxsbGxsbGxsbGxsbGxsQ",
+        "mimetype": "application/pdf",
+        "size": 1000,
+        "hash": "67b86fc21abca05eb6d9fcb458aa9114722a199d9960883f201c31150f82e21b",
+        "hashAlgorithm": "SHA-256",
+        "compressed": true,
+        "compressionAlgorithm": "gzip",
+        "originalSize": 4096
+      },
+      "filenameSha256Hex": "13270aa465c2e8854cbaeeab22e913236ec551d6b3c8e1889fbf7adbd0b4b5b8",
+      "digestInputHex": "001966696c655f414141414141414141414141414141412e656e63002067b86fc21abca05eb6d9fcb458aa9114722a199d9960883f201c31150f82e21b000cf1f1f1f1f1f1f1f1f1f1f1f1000ce1e1e1e1e1e1e1e1e1e1e1e1002013270aa465c2e8854cbaeeab22e913236ec551d6b3c8e1889fbf7adbd0b4b5b80010b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b100000000000003e8000f6170706c69636174696f6e2f706466010004677a697000000000000010000000",
+      "fileDigest": "591d28cf687619150d8f2f7c03ef8d1140d5dfe118149e2b829c3bfd5abeb8bb"
+    },
+    {
+      "id": "file-digest-012",
+      "description": "File 1 of the worked example in SPEC.md section 8.8 (byte patterns).",
+      "file": {
+        "fileId": "file_BBBBBBBBBBBBBBBB.enc",
+        "encryptedFilename": "wsLCwsLCwsLC",
+        "filenameIV": "4uLi4uLi4uLi4uLi",
+        "filenameAuthTag": "0tLS0tLS0tLS0tLS0tLS0g",
+        "iv": "8vLy8vLy8vLy8vLy",
+        "authTag": "srKysrKysrKysrKysrKysg",
+        "mimetype": "text/plain",
+        "size": 234,
+        "hash": "4ea1f23d7ee95ace44ef870f412d4f694a6c42c81ba109e21183c638a1543060",
+        "hashAlgorithm": "SHA-256"
+      },
+      "filenameSha256Hex": "ca51deaf955228523c707d1581c3104ac68135b04a7d23ccf76941e139317f5b",
+      "digestInputHex": "001966696c655f424242424242424242424242424242422e656e6300204ea1f23d7ee95ace44ef870f412d4f694a6c42c81ba109e21183c638a1543060000cf2f2f2f2f2f2f2f2f2f2f2f2000ce2e2e2e2e2e2e2e2e2e2e2e20020ca51deaf955228523c707d1581c3104ac68135b04a7d23ccf76941e139317f5b0010b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b200000000000000ea000a746578742f706c61696e00000000000000000000000000",
+      "fileDigest": "c4a147a019433589bfad055c0e8ecc59dd2286ba65052c2dbc3ce7b7253abcd6"
+    },
+    {
+      "id": "file-digest-013",
+      "description": "A real encrypted file. blob is the path of the stored bytes: the AES-256-GCM ciphertext only, without the tag. hash is the SHA-256 of exactly those bytes (blobSha256Hex) and size is their length; neither is taken from the plaintext.",
+      "file": {
+        "fileId": "file_PwtpRMHSV8ATOeyA.enc",
+        "encryptedFilename": "Kb54foTuepvt9VGONQ",
+        "filenameIV": "f2OX6fPLk8nV8HRf",
+        "filenameAuthTag": "PbCfHRQaBpmBZTjI8ZsZcw",
+        "iv": "Md6qgPx2mOvTomY5",
+        "authTag": "PmgtcPzCofvdIzPKQXCznw",
+        "mimetype": "text/plain",
+        "size": 42,
+        "hash": "c36057b0984f2a2029aa4f68c36e00daf8438ed732f5bd14b1f25c1461b10d42",
+        "hashAlgorithm": "SHA-256"
+      },
+      "filenameSha256Hex": "84824fc510cdaf419f5530ebd2a5c52f615cf77747b5abdef7b3607be6be4154",
+      "digestInputHex": "001966696c655f50777470524d4853563841544f6579412e656e630020c36057b0984f2a2029aa4f68c36e00daf8438ed732f5bd14b1f25c1461b10d42000c31deaa80fc7698ebd3a26639000c7f6397e9f3cb93c9d5f0745f002084824fc510cdaf419f5530ebd2a5c52f615cf77747b5abdef7b3607be6be415400103e682d70fcc2a1fbdd2333ca4170b39f000000000000002a000a746578742f706c61696e00000000000000000000000000",
+      "fileDigest": "d2d926cf6bfe3276db67d07c8f3a6de0fe8ed27f1a0f610a83ab8f18156e6663",
+      "blobSha256Hex": "c36057b0984f2a2029aa4f68c36e00daf8438ed732f5bd14b1f25c1461b10d42",
+      "blob": "file-digest-blobs/file-digest-013.bin"
+    },
+    {
+      "id": "file-digest-014",
+      "description": "A real encrypted file, gzip-compressed before encryption. blob is the path of the stored bytes: the AES-256-GCM ciphertext only, without the tag. hash is the SHA-256 of exactly those bytes (blobSha256Hex) and size is their length; neither is taken from the plaintext.",
+      "file": {
+        "fileId": "file_Z-FX9ygMUwuBTE-s.enc",
+        "encryptedFilename": "7hS-bt9hib8FAw",
+        "filenameIV": "P8z5k82zQD4Pt6w9",
+        "filenameAuthTag": "NYBJtc_GrwaVbGl52LuLOA",
+        "iv": "3Eb66nANA6G1shCs",
+        "authTag": "e3bVPcRnuyGBv5f9OkYTfQ",
+        "mimetype": "text/plain",
+        "size": 92,
+        "hash": "9d8538c921b04af0a10d8478423c018449301f6a6d1034d66e41984247403502",
+        "hashAlgorithm": "SHA-256",
+        "compressed": true,
+        "compressionAlgorithm": "gzip",
+        "originalSize": 840
+      },
+      "filenameSha256Hex": "fae209474ad4ff12204305477cfc8f20396fcd174fa30a295fa405c774840558",
+      "digestInputHex": "001966696c655f5a2d46583979674d5577754254452d732e656e6300209d8538c921b04af0a10d8478423c018449301f6a6d1034d66e41984247403502000cdc46faea700d03a1b5b210ac000c3fccf993cdb3403e0fb7ac3d0020fae209474ad4ff12204305477cfc8f20396fcd174fa30a295fa405c77484055800107b76d53dc467bb2181bf97fd3a46137d000000000000005c000a746578742f706c61696e010004677a697000000000000003480000",
+      "fileDigest": "f48f77def98040237c797be64c00eaa4bc8da3a87bb3cf62b74f17d7ee5a37e8",
+      "blobSha256Hex": "9d8538c921b04af0a10d8478423c018449301f6a6d1034d66e41984247403502",
+      "blob": "file-digest-blobs/file-digest-014.bin"
+    }
+  ]
+}
